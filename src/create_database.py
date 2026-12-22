@@ -1,17 +1,24 @@
+from world_bank_cleaner import read_and_clean_wb
+import pandas as pd
 import sqlite3
-from pathlib import Path
 
-PROJECT_DIR = Path(__file__).resolve()
 
-DB_PATH = PROJECT_DIR / "data" / "macroeconomics.db"
-SCHEMA_PATH = PROJECT_DIR / "sql" / "schema.sql"
+broad_money = read_and_clean_wb(
+    "/Users/mattmartinez/Downloads/econ_research/price_analysis_sql/data/country_broad_money.csv"
+    )
 
-connection = sqlite3.connect(DB_PATH)
+con = sqlite3.connect("broad_money.db")
 
-with open(SCHEMA_PATH, "r") as file:
-    schema = file.read()
+broad_money.to_sql("broad_money", con, if_exists="replace", index=False)
 
-connection.executescript(schema)
+con.close()
 
-connection.commit()
-connection.close()
+inflation = read_and_clean_wb(
+    "/Users/mattmartinez/Downloads/econ_research/price_analysis_sql/data/country_inflation.csv"
+    )
+
+con = sqlite3.connect("inflation.db")
+
+inflation.to_sql("inflation", con, if_exists="replace", index=False)
+
+con.close()
