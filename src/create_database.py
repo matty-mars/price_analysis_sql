@@ -1,9 +1,9 @@
-from world_bank_cleaner import read_and_clean_wb
+import helpers
 import sqlite3
 
 # DataFrame for broad money using the function defined in the 
 # world_bank_cleaner module
-broad_money = read_and_clean_wb(
+broad_money = helpers.read_and_clean_wb(
     "/Users/mattmartinez/Downloads/econ_research/price_analysis_sql/data/country_broad_money.csv"
     )
 
@@ -17,7 +17,7 @@ con.close()
 
 # DataFrame for inflation using the function defined in the world_bank_cleaner
 # module
-inflation = read_and_clean_wb(
+inflation = helpers.read_and_clean_wb(
     "/Users/mattmartinez/Downloads/econ_research/price_analysis_sql/data/country_inflation.csv"
     )
 
